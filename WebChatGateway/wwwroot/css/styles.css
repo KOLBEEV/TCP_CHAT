@@ -1,0 +1,267 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #111827;
+    color: #e5e7eb;
+    margin: 0;
+    padding: 0;
+    -webkit-text-size-adjust: 100%;
+}
+
+.page {
+    width: min(100%, 980px);
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: max(16px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+}
+
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+h1,
+h2 {
+    margin: 0;
+}
+
+h1 {
+    font-size: 28px;
+}
+
+h2 {
+    font-size: 18px;
+}
+
+.connection-pill {
+    flex: 0 0 auto;
+    min-width: 88px;
+    padding: 7px 10px;
+    border: 1px solid #4b5563;
+    border-radius: 999px;
+    color: #d1d5db;
+    background: #0f172a;
+    font-size: 13px;
+    text-align: center;
+}
+
+.connection-pill.connected {
+    border-color: #16a34a;
+    color: #bbf7d0;
+    background: #052e16;
+}
+
+.connection-pill.reconnecting {
+    border-color: #f59e0b;
+    color: #fde68a;
+    background: #451a03;
+}
+
+.panel {
+    background: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+input {
+    min-width: 0;
+    flex: 1;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #4b5563;
+    background: #111827;
+    color: #e5e7eb;
+    font-size: 16px;
+}
+
+button {
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 0;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+button:disabled {
+    background: #4b5563;
+    cursor: not-allowed;
+}
+
+#messages {
+    height: clamp(320px, 58dvh, 520px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #030712;
+    border-radius: 8px;
+    border: 1px solid #374151;
+    padding: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.msg {
+    margin-bottom: 8px;
+    line-height: 1.45;
+}
+
+.system {
+    color: #93c5fd;
+}
+
+.error {
+    color: #fca5a5;
+}
+
+.private {
+    color: #c084fc;
+}
+
+.chat {
+    color: #e5e7eb;
+}
+
+.status {
+    color: #9ca3af;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+code {
+    color: #fbbf24;
+    word-break: break-word;
+}
+
+.chat-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    gap: 16px;
+}
+
+.chat-panel {
+    min-width: 0;
+}
+
+.users-panel h2 {
+    margin-bottom: 8px;
+}
+
+.users-count {
+    color: #9ca3af;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+#usersList {
+    max-height: 420px;
+    overflow-y: auto;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#usersList li {
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    background: #111827;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.composer-panel {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+}
+
+@media (max-width: 760px) {
+    .page {
+        padding: max(12px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .panel {
+        padding: 12px;
+        margin-bottom: 12px;
+    }
+
+    .chat-layout {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .connect-row {
+        flex-wrap: wrap;
+    }
+
+    .connect-row input {
+        flex-basis: 100%;
+    }
+
+    .connect-row button {
+        flex: 1 1 0;
+        padding-inline: 10px;
+    }
+
+    #messages {
+        height: 52dvh;
+    }
+
+    #usersList {
+        max-height: 180px;
+    }
+
+    .composer-row {
+        align-items: stretch;
+    }
+
+    .composer-row button {
+        padding-inline: 12px;
+    }
+}
+
+@media (max-width: 430px) {
+    .app-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .connection-pill {
+        width: 100%;
+    }
+
+    .composer-row {
+        flex-direction: column;
+    }
+
+    .composer-row button {
+        width: 100%;
+    }
+}
